@@ -1,25 +1,430 @@
+
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pizza oven | Eesaa Tarajia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
+<style>
+body.pizza {
+  background: linear-gradient(135deg, #242424, #50171c) fixed;
+  color: #fff;
+}
+
+body.pizza footer,
+body.pizza a,
+body.pizza .body-text {
+  color: #fff;
+}
+
+body.pizza .top {
+  background: rgba(36, 36, 36, 0.92);
+}
+
+body.pizza .top nav a {
+  color: #fff;
+  border-color: #fff;
+}
+
+body.pizza .top nav a:hover,
+body.pizza .top nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+body.pizza .outline {
+  -webkit-text-stroke-color: #111;
+}
+
+.pizza .tagline {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 700;
+  margin: 1.5rem 0;
+}
+
+.pizza .model-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.pizza .viewer-wrap {
+  align-self: start;
+  min-width: 0;
+}
+
+.pizza .viewer {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.pizza .viewer canvas {
+  touch-action: none;
+}
+
+.pizza .model-label {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.3rem;
+}
+
+.pizza .project-section {
+  padding: 0 0 1rem;
+}
+
+.pizza .project-section h2 {
+  font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.1 "Space Mono", monospace;
+  margin: 0 0 1.5rem;
+}
+
+.pizza .ideation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.pizza .ideation-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.pizza .final-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.pizza .final-render {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid #111;
+}
+
+.pizza .final-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+@media (max-width: 47.99rem) {
+  .pizza .model-grid,
+  .pizza .final-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pizza .viewer-wrap {
+    grid-column: auto;
+    order: 0;
+  }
+
+  .pizza .ideation-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pizza .final-render {
+    max-width: 30rem;
+    margin: auto;
+  }
+}
+
+@media (max-width: 30rem) {
+  .pizza .ideation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 </head>
-<body>
+
+<body class="retro wide pizza">
+
 <header class="top">
   <a class="logo" href="index.html">Eesaa Tarajia</a>
-  <nav aria-label="Main"><a href="index.html">&larr; Contents</a></nav>
+  <nav aria-label="Main">
+    <a href="index.html">&larr; Contents</a>
+  </nav>
 </header>
+
 <main>
-  <section class="hero project-head">
-    <h1>Pizza oven</h1>
-    <p class="body-text">We were tasked with creating a pizza oven with the branding of a celebrity. We chose Michael Jordan and added bull horns for the Chicago Bulls and the number 23, his shirt number.</p>
-    <p class="body-text">I started with sketches, then used CAD to make a sheet metal assembly. The parts were water jet cut and then put together.</p>
+
+  <!-- PROJECT INTRODUCTION -->
+
+  <section class="project-head">
+    <h1 class="outline">Pizza oven</h1>
+
+    <p class="body-text">
+      We were tasked with creating a pizza oven with the branding of a celebrity. We chose Michael Jordan. To incorporate his iconography we added the bull horns and his iconic number 23.
+    </p>
+
+    <p class="body-text">
+      I started with sketches, then used CAD to make a sheet metal assembly. The parts were water jet cut and then put together using bending and rivets.
+    </p>
+
+    <p class="tagline">Court to crust.</p>
   </section>
-  <!-- 3D MODEL: the rotating 3D viewer will go here. -->
+
+  <!-- INTERACTIVE 3D MODELS -->
+
+  <section class="model-grid" aria-label="Interactive 3D models">
+
+    <div class="viewer-wrap">
+      <div id="viewer-flat" class="viewer" role="img" aria-label="Interactive 3D model of the flat sheet metal">
+        <p id="msg-flat">Loading 3D model&hellip;</p>
+      </div>
+
+      <p class="model-label">Flat sheet metal</p>
+      <p class="hint">Drag to rotate. Scroll or pinch to zoom.</p>
+    </div>
+
+    <div class="viewer-wrap">
+      <div id="viewer-assembly" class="viewer" role="img" aria-label="Interactive 3D model of the assembled pizza oven">
+        <p id="msg-assembly">Loading 3D model&hellip;</p>
+      </div>
+
+      <p class="model-label">Pizza oven assembly</p>
+      <p class="hint">Drag to rotate. Scroll or pinch to zoom.</p>
+    </div>
+
+  </section>
+
+  <hr class="bar">
+
+  <!-- IDEATION -->
+
+  <section class="project-section">
+    <h2>Ideation</h2>
+
+    <div class="ideation-grid">
+
+      <img src="images/pizza-oven/sketches.png"
+           alt="Initial pizza oven concept sketches">
+
+      <img src="images/pizza-oven/cad-1.jpg"
+           alt="Pizza oven CAD development">
+
+      <img src="images/pizza-oven/cad-2.jpg"
+           alt="Second CAD development image">
+
+      <img src="images/pizza-oven/cad-3.jpg"
+           alt="Third CAD development image">
+
+    </div>
+  </section>
+
+  <hr class="bar">
+
+  <!-- FINAL PRODUCT -->
+
+  <section class="project-section">
+    <h2>Final Product</h2>
+
+    <div class="final-grid">
+
+      <img class="final-render"
+           src="images/pizza-oven/render.jpg"
+           alt="Final rendered pizza oven design">
+
+      <img class="final-photo"
+           src="images/pizza-oven/real-oven.jpg"
+           alt="Photograph of the completed pizza oven">
+
+    </div>
+  </section>
 
 </main>
-<footer><p>&copy; 2026 Eesaa Tarajia</p></footer>
+
+<footer>
+  <p>&copy; 2026 Eesaa Tarajia</p>
+</footer>
+
+<!-- 3D VIEWER SCRIPT -->
+
+<script type="module">
+
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+function createViewer(viewerId, messageId, modelUrl, rotateX = 0) {
+
+  const box = document.getElementById(viewerId);
+  const msg = document.getElementById(messageId);
+
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(
+    40, 1, 0.1, 5000
+  );
+
+  let renderer;
+
+  try {
+    renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true
+    });
+  } catch (error) {
+    msg.textContent = "3D viewing is unavailable on this device.";
+    return;
+  }
+
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+  );
+
+  box.appendChild(renderer.domElement);
+
+  scene.add(
+    new THREE.HemisphereLight(
+      0xffffff, 0x8899aa, 1.1
+    )
+  );
+
+  const key = new THREE.DirectionalLight(
+    0xffffff, 1.6
+  );
+
+  key.position.set(3, 5, 4);
+  scene.add(key);
+
+  const fill = new THREE.DirectionalLight(
+    0xffffff, 0.6
+  );
+
+  fill.position.set(-4, 2, -3);
+  scene.add(fill);
+
+  const controls = new OrbitControls(
+    camera, renderer.domElement
+  );
+
+  controls.enableDamping = true;
+
+  controls.autoRotate = !window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  controls.autoRotateSpeed = 1.5;
+
+  controls.addEventListener("start", () => {
+    controls.autoRotate = false;
+  });
+
+  function resize() {
+
+    const w = box.clientWidth;
+    const h = box.clientHeight;
+
+    if (!w || !h) return;
+
+    renderer.setSize(w, h, false);
+
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+
+  }
+
+  new ResizeObserver(resize).observe(box);
+  resize();
+
+  new STLLoader().load(
+
+    modelUrl,
+
+    (geo) => {
+
+      geo.rotateX(rotateX);
+      geo.center();
+      geo.computeBoundingSphere();
+
+      const r = geo.boundingSphere.radius;
+
+      if (!Number.isFinite(r) || r <= 0) {
+        msg.textContent = "The 3D model is invalid.";
+        return;
+      }
+
+      const material = new THREE.MeshStandardMaterial({
+        color: 0xb5b5b5,
+        metalness: 0.35,
+        roughness: 0.5
+      });
+
+      scene.add(new THREE.Mesh(geo, material));
+
+      camera.near = r / 100;
+      camera.far = r * 100;
+
+      camera.position.set(
+        r * 1.2,
+        r * 0.8,
+        r * 2.8
+      );
+
+      camera.updateProjectionMatrix();
+
+      controls.minDistance = r * 1.2;
+      controls.maxDistance = r * 6;
+
+      controls.update();
+
+      msg.hidden = true;
+
+    },
+
+    undefined,
+
+    () => {
+      msg.textContent = "The 3D model could not be loaded.";
+    }
+
+  );
+
+  renderer.setAnimationLoop(() => {
+
+    controls.update();
+    renderer.render(scene, camera);
+
+  });
+
+}
+
+createViewer(
+  "viewer-flat",
+  "msg-flat",
+  "models/pizza-oven/Pizza%20Oven%20flat%20final.stl"
+);
+
+createViewer(
+  "viewer-assembly",
+  "msg-assembly",
+  "models/pizza-oven/pizza%20oven%20assembly.stl"
+);
+
+</script>
+
 </body>
 </html>
