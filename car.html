@@ -3,23 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Design Build Test: car | Eesaa Tarajia</title>
+<title>Design Build Test | Eesaa Tarajia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="retro wide logbook">
 <header class="top">
   <a class="logo" href="index.html">Eesaa Tarajia</a>
   <nav aria-label="Main"><a href="index.html">&larr; Contents</a></nav>
 </header>
 <main>
-  <section class="hero project-head">
-    <h1>Design Build Test: car</h1>
-    <p class="body-text">The brief was to create a working car in a team. Before building the full-size car, we made miniature models to check that all the parts would fit, plus a scaled-down model of our driver to make sure he could fit.</p>
-    <p class="body-text">I was in charge of the prototype model and designed the fishplates, as well as cutting parts and helping with assembly. I kept a logbook throughout with risk assessments, engineering drawings and meeting minutes.</p>
-    <p class="body-text">We raced the car around a track to test it, and our group finished first because we had the best car design.</p>
+
+  <section class="project-head">
+    <h1 class="outline">Design Build Test</h1>
+    <p class="body-text">The brief was to create a working car in a team.</p>
+  </section>
+
+  <figure class="print video-print">
+    <video autoplay muted loop playsinline controls preload="metadata" aria-label="Video of the car in use">
+      <source src="videos/car.mp4" type="video/mp4">
+      Sorry, your browser can’t play this video.
+    </video>
+  </figure>
+
+  <section class="log-sec">
+    <h2 class="outline">Logbook</h2>
+    <p class="body-text">I gained industry practice by using a logbook throughout the project. I added to it regularly to track evidence, and it contains risk assessments, engineering drawings and meeting minutes.</p>
+    <div class="collage c-log">
+      <figure class="print"><img src="images/car/logbook1.png" alt="Logbook page with an engineering drawing"></figure>
+      <figure class="print"><img src="images/car/logbook2.png" alt="Logbook page with meeting notes and a risk assessment"></figure>
+    </div>
+  </section>
+
+  <section class="log-sec">
+    <h2 class="outline">Model making</h2>
+    <p class="body-text">Before building the full-size car, we made miniature models to check that all the parts would fit together. We also made a scaled-down model of our group’s driver to make sure he could fit. I was in charge of the prototype model.</p>
+    <div class="collage c-model">
+      <figure class="print"><div class="rot"><img src="images/car/model1.jpg" alt="Miniature model of the car, photo 1"></div></figure>
+      <figure class="print"><div class="rot"><img src="images/car/model2.jpg" alt="Miniature model of the car, photo 2"></div></figure>
+      <figure class="print"><div class="rot"><img src="images/car/model3.jpg" alt="Miniature model of the car, photo 3"></div></figure>
+      <figure class="print"><div class="rot"><img src="images/car/model4.jpg" alt="Miniature model of the car, photo 4"></div></figure>
+      <figure class="print"><div class="rot"><img src="images/car/model5.jpg" alt="Miniature model of the car, photo 5"></div></figure>
+      <figure class="print"><img src="images/car/model6.jpg" alt="Miniature model of the car, photo 6"></figure>
+    </div>
+  </section>
+
+  <section class="log-sec">
+    <h2 class="outline">Assembly</h2>
+    <p class="body-text">I designed the fishplates, cut parts and played a role in assembling the car.</p>
+    <div class="collage c-assembly">
+      <figure class="print"><div class="rot"><img src="images/car/assemble.jpg" alt="Assembling the full-size car"></div></figure>
+      <figure class="print"><div class="rot"><img src="images/car/a1.jpg" alt="Assembling the full-size car, photo 2"></div></figure>
+      <figure class="print"><div class="rot"><img src="images/car/a2.jpg" alt="Assembling the full-size car, photo 3"></div></figure>
+      <figure class="print"><img src="images/car/a3.jpg" alt="Assembling the full-size car, photo 4"></figure>
+      <figure class="print"><img src="images/car/a4.jpg" alt="Assembling the full-size car, photo 5"></figure>
+    </div>
+  </section>
+
+  <section class="log-sec">
+    <h2 class="outline">Race day</h2>
+    <p class="body-text">After completing the build, we raced the car around a track to test that it worked. Our group finished first because we had the best car design.</p>
+    <div class="collage c-race">
+      <figure class="print"><img src="images/car/r1.jpg" alt="Race day, photo 1"></figure>
+      <figure class="print"><img src="images/car/r2.jpg" alt="Race day, photo 2"></figure>
+    </div>
   </section>
 
 </main>
 <footer><p>&copy; 2026 Eesaa Tarajia</p></footer>
+
+<script>
+// Turns the pictures marked "rot" 90 degrees to the left, and makes the frame fit them.
+(function () {
+  var items = document.querySelectorAll(".rot");
+  function fit(box) {
+    var img = box.querySelector("img");
+    if (!img.naturalWidth) return;
+    var w = box.clientWidth, h = w * img.naturalWidth / img.naturalHeight;
+    box.classList.add("on");
+    box.style.height = h + "px";
+    img.style.width = h + "px";
+    img.style.height = w + "px";
+  }
+  items.forEach(function (box) {
+    var img = box.querySelector("img");
+    if (img.complete) fit(box); else img.addEventListener("load", function () { fit(box); });
+    if (window.ResizeObserver) new ResizeObserver(function () { fit(box); }).observe(box);
+  });
+  window.addEventListener("resize", function () { items.forEach(fit); });
+})();
+// The video plays silently and on a loop. If someone has asked their device to reduce motion, it stays paused.
+(function () {
+  var v = document.querySelector(".video-print video");
+  if (v && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.removeAttribute("autoplay"); v.pause();
+  }
+})();
+</script>
 </body>
 </html>

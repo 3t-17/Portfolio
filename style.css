@@ -255,3 +255,54 @@ body.retro .top nav a:hover, body.retro .top nav a:focus-visible { background: #
 /* ---------- Fixes: hidden elements stay hidden; header readable over scrolled content ---------- */
 [hidden] { display: none !important; }
 body.retro .top { background: rgba(180, 210, 167, 0.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ---------- Design Build Test: a big purple logbook page ---------- */
+body.logbook {
+  background:
+    linear-gradient(to right, rgba(170, 155, 220, 0.85) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(170, 155, 220, 0.85) 2px, transparent 2px),
+    #3a2872;
+  background-size: 94px 94px, 94px 94px, auto;
+  color: #fff;
+}
+body.logbook footer, body.logbook a { color: #fff; }
+body.logbook .top { background: rgba(58, 40, 114, 0.9); }
+body.logbook .top nav a { color: #fff; border-color: #fff; }
+body.logbook .top nav a:hover, body.logbook .top nav a:focus-visible { background: rgba(255, 255, 255, 0.2); }
+body.logbook .outline { -webkit-text-stroke-color: #14092e; }
+body.logbook .body-text { color: #fff; }
+.log-sec { padding: 1.5rem 0 1rem; }
+.log-sec h2 { font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.1 "Space Mono", ui-monospace, monospace; margin: 0 0 0.5rem; }
+
+.collage { display: grid; gap: 2.25rem 1.75rem; align-items: start; padding: 1rem 0.75rem 2rem; }
+.c-log { grid-template-columns: 1.5fr 1fr; }
+.c-model { grid-template-columns: repeat(3, 1fr); }
+.c-assembly { grid-template-columns: repeat(6, 1fr); }
+.c-assembly .print:nth-child(-n+3) { grid-column: span 2; }
+.c-assembly .print:nth-child(n+4) { grid-column: span 3; }
+.c-race { grid-template-columns: 1fr 1fr; }
+
+/* each picture looks like a taped-down print */
+.print { position: relative; margin: 0; padding: 0.5rem; background: #f6eeee; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); }
+.print:nth-child(3n+1) { transform: rotate(-1.2deg); }
+.print:nth-child(3n+2) { transform: rotate(0.9deg); }
+.print:nth-child(3n) { transform: rotate(-0.5deg); }
+.print::before, .print::after { content: ""; position: absolute; width: 3.6rem; height: 1.3rem; background: rgba(230, 205, 168, 0.82); z-index: 1; }
+.print::before { top: -0.45rem; left: -1.1rem; transform: rotate(-38deg); }
+.print::after { bottom: -0.45rem; right: -1.1rem; transform: rotate(-38deg); }
+.print img { display: block; width: 100%; height: auto; }
+.rot { position: relative; width: 100%; overflow: hidden; }
+.rot.on img { position: absolute; top: 50%; left: 50%; max-width: none; transform: translate(-50%, -50%) rotate(-90deg); }
+
+@media (max-width: 47.99rem) {
+  .c-log { grid-template-columns: 1fr; }
+  .c-model, .c-race, .c-assembly { grid-template-columns: 1fr 1fr; }
+  .c-assembly .print:nth-child(n) { grid-column: auto; }
+}
+@media (max-width: 30rem) {
+  .c-model, .c-race, .c-assembly { grid-template-columns: 1fr; }
+}
+
+/* ---------- Car video, framed like a taped print ---------- */
+.video-print { max-width: 30rem; margin: 1.5rem 0 2rem; transform: rotate(-0.8deg); }
+.video-print video { display: block; width: 100%; height: auto; background: #000; }
