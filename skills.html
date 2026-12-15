@@ -1181,6 +1181,12 @@ function createViewer(containerId, modelPath, rotationX = 0) {
 
             mesh.rotation.x = rotationX;
 
+if (containerId === 'engine-viewer') {
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.rotation.y = Math.PI;
+    mesh.rotation.z = 0;
+}
+
             scene.add(mesh);
 
             const bounds = new THREE.Box3().setFromObject(mesh);
