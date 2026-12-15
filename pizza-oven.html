@@ -100,7 +100,7 @@ body.pizza .outline {
 
 .pizza .final-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem;
   align-items: center;
 }
@@ -111,14 +111,18 @@ body.pizza .outline {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  border: 6px solid #111;
+  border: none;
+  background: transparent;
 }
 
 .pizza .final-photo {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   border-radius: 8px;
+  visibility: visible;
+  opacity: 1;
 }
 
 @media (max-width: 47.99rem) {
@@ -248,7 +252,7 @@ body.pizza .outline {
            alt="Final rendered pizza oven design">
 
       <img class="final-photo"
-           src="images/pizza-oven/real-oven.jpg"
+           src="https://portfolio.e-tarajia7.workers.dev/images/pizza-oven/real-oven.jpg"
            alt="Photograph of the completed pizza oven">
 
     </div>
@@ -268,7 +272,14 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 
-function createViewer(viewerId, messageId, modelUrl, rotateX = 0) {
+function createViewer(
+  viewerId,
+  messageId,
+  modelUrl,
+  rotateX = 0,
+  rotateY = 0,
+  rotateZ = 0
+) {
 
   const box = document.getElementById(viewerId);
   const msg = document.getElementById(messageId);
@@ -357,6 +368,9 @@ function createViewer(viewerId, messageId, modelUrl, rotateX = 0) {
     (geo) => {
 
       geo.rotateX(rotateX);
+      geo.rotateY(rotateY);
+      geo.rotateZ(rotateZ);
+
       geo.center();
       geo.computeBoundingSphere();
 
@@ -412,16 +426,23 @@ function createViewer(viewerId, messageId, modelUrl, rotateX = 0) {
 
 }
 
+// Flat sheet metal model
+
 createViewer(
   "viewer-flat",
   "msg-flat",
   "models/pizza-oven/Pizza%20Oven%20flat%20final.stl"
 );
 
+// Assembled pizza oven model
+
 createViewer(
   "viewer-assembly",
   "msg-assembly",
-  "models/pizza-oven/pizza%20oven%20assembly.stl"
+  "models/pizza-oven/pizza%20oven%20assembly.stl",
+  Math.PI / 2,
+  0,
+  0
 );
 
 </script>
