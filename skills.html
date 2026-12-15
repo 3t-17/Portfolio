@@ -16,7 +16,7 @@
 
 body.retro.wide {
     margin: 0;
-    background: #f5f5f5;
+    background: #d9dedf !important;
     color: #103d4b;
     font-family: 'Space Mono', monospace;
     overflow-x: hidden;
@@ -27,6 +27,7 @@ body.retro.wide {
     isolation: isolate;
     overflow: hidden;
     min-height: 100vh;
+    background: #d9dedf;
 }
 
 .skills-content {
@@ -39,20 +40,22 @@ body.retro.wide {
 
 /* Navigation */
 
-.top {
+body.retro.wide header.top {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: #103d4b;
-    color: white;
+    background: #102e43 !important;
+    color: #ffffff !important;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px 5%;
 }
 
-.top a {
-    color: white;
+body.retro.wide header.top a,
+body.retro.wide header.top a:visited,
+body.retro.wide header.top a:hover {
+    color: #ffffff !important;
     text-decoration: none;
 }
 
@@ -81,7 +84,7 @@ body.retro.wide {
 .geo .a {
     width: 260px;
     height: 260px;
-    background: #43b5a5;
+    background: #38877f;
     top: 0;
     left: 0;
     box-shadow: 12px 16px 25px #0003;
@@ -98,7 +101,7 @@ body.retro.wide {
 .geo .c {
     width: 140px;
     height: 140px;
-    background: #238d89;
+    background: #246d70;
     top: 230px;
     left: 80px;
     box-shadow: 8px 12px 20px #0003;
@@ -107,7 +110,7 @@ body.retro.wide {
 .geo .d {
     width: 90px;
     height: 90px;
-    background: #f5f5f5;
+    background: #d9dedf;
     top: 40px;
     left: 260px;
     box-shadow: 8px 12px 20px #0003;
@@ -116,7 +119,7 @@ body.retro.wide {
 .geo .e {
     width: 65px;
     height: 65px;
-    background: #43b5a5;
+    background: #38877f;
     top: 290px;
     left: 270px;
 }
@@ -124,7 +127,7 @@ body.retro.wide {
 .geo .f {
     width: 45px;
     height: 45px;
-    border: 2px solid #238d89;
+    border: 2px solid #246d70;
     top: 290px;
     left: 345px;
 }
@@ -1271,17 +1274,23 @@ function createViewer(containerId, modelPath, rotationX = 0) {
 
 }
 
+/* Bottle — original orientation */
+
 createViewer(
     'bottle-viewer',
     'models/skills/bottle.stl',
     -Math.PI / 2
 );
 
+/* Engine — corrected orientation */
+
 createViewer(
     'engine-viewer',
     'models/skills/engine.stl',
-    -Math.PI / 2
+    -Math.PI
 );
+
+/* Mechanism — original orientation */
 
 createViewer(
     'mech-viewer',
