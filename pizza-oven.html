@@ -105,14 +105,42 @@ body.pizza .outline {
   align-items: center;
 }
 
+/* CIRCULAR RENDER WITH OVERLAY BORDER */
+
+.pizza .render-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #8b1a24;
+}
+
 .pizza .final-render {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
+  border: none;
+  border-radius: 0;
+}
+
+/* Red overlay covers the white edges of the image */
+
+.pizza .render-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
-  border: 20px solid #8b1a24;
-  background: #8b1a24;
+  background: radial-gradient(
+    circle closest-side,
+    transparent 0%,
+    transparent 87%,
+    #8b1a24 87%,
+    #8b1a24 100%
+  );
+  pointer-events: none;
 }
 
 .pizza .final-photo {
@@ -140,7 +168,7 @@ body.pizza .outline {
     grid-template-columns: 1fr 1fr;
   }
 
-  .pizza .final-render {
+  .pizza .render-frame {
     max-width: 30rem;
     margin: auto;
   }
@@ -247,9 +275,11 @@ body.pizza .outline {
 
     <div class="final-grid">
 
-      <img class="final-render"
-           src="images/pizza-oven/render.jpg"
-           alt="Final rendered pizza oven design">
+      <div class="render-frame">
+        <img class="final-render"
+             src="images/pizza-oven/render.jpg"
+             alt="Final rendered pizza oven design">
+      </div>
 
       <img class="final-photo"
            src="https://portfolio.e-tarajia7.workers.dev/images/pizza-oven/real-oven.jpg"
