@@ -87,7 +87,7 @@ body.drone-page {
 .drone-page .viewer {
   position: relative;
   width: 100%;
-  max-width: 900px;
+  max-width: 450px;
   aspect-ratio: 4 / 3;
   margin: 25px auto 0;
   border: 3px solid #241b14;
@@ -860,6 +860,10 @@ loader.load(
       geometry,
       material
     );
+
+    /* CORRECTED DRONE ORIENTATION */
+
+    mesh.rotation.x = -Math.PI / 2;
 
     geometry.computeBoundingBox();
 
