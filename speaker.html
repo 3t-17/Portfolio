@@ -69,7 +69,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 
 const MODEL_URL = "models/speaker.stl";   // the 3D file
-const ROTATE_X = -Math.PI / 2;            // if the model looks lying on its side or upside down, change this to 0 or Math.PI / 2
+const ROTATE_X = 0;                       // if the model looks lying on its side or upside down, try Math.PI / 2 or -Math.PI / 2
 const COLOUR = 0x3a3a3a;                  // model colour
 
 const box = document.getElementById("viewer");
