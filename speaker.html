@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rugged speaker | Eesaa Tarajia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="retro wide">
+<header class="top">
+  <a class="logo" href="index.html">Eesaa Tarajia</a>
+  <nav aria-label="Main"><a href="index.html">&larr; Contents</a></nav>
+</header>
+<main>
+
+  <section class="project-head">
+    <h1 class="outline">Rugged speaker</h1>
+    <p class="body-text">The brief was to design a rugged speaker. I went down the military route and came up with a grenade-inspired design, which I sketched and then modelled as a wireframe CAD model to understand how the components would fit.</p>
+    <p class="body-text">I 3D printed the design, then soldered the parts together to make a working speaker, which I placed in a see-through case to show off the components.</p>
+  </section>
+
+  <section class="top-grid">
+    <div class="stack stack-left">
+      <img src="images/speaker/render1.jpg" alt="Rendered view of the speaker">
+      <img src="images/speaker/render2.jpg" alt="Second rendered view of the speaker">
+    </div>
+
+    <div class="viewer-wrap">
+      <!-- 3D MODEL: put the file at models/speaker.stl -->
+      <div id="viewer" class="viewer" role="img" aria-label="Interactive 3D model of the rugged speaker. Drag to rotate, scroll or pinch to zoom.">
+        <p id="viewer-msg">Loading 3D model&hellip;</p>
+      </div>
+      <p class="hint">Drag to rotate. Scroll or pinch to zoom.</p>
+    </div>
+
+    <div class="stack stack-right">
+      <img src="images/speaker/real1.jpg" alt="Photograph of the real speaker">
+      <img src="images/speaker/real2.jpg" alt="Second photograph of the real speaker">
+    </div>
+  </section>
+
+  <hr class="bar">
+
+  <section class="row row-3" aria-label="Sketch, wireframe and inside view">
+    <img src="images/speaker/sketch.jpg" alt="Concept sketches of the grenade-inspired speaker">
+    <img src="images/speaker/wireframe.png" alt="CAD wireframe of the speaker showing where the components fit">
+    <img src="images/speaker/insides.jpg" alt="Inside the speaker, showing the components">
+  </section>
+
+  <hr class="bar">
+
+  <img class="wide" src="images/speaker/viz.jpg" alt="Visualisation of the speaker">
+
+</main>
+<footer><p>&copy; 2026 Eesaa Tarajia</p></footer>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+const MODEL_URL = "models/speaker.stl";   // the 3D file
+const ROTATE_X = -Math.PI / 2;            // if the model looks lying on its side or upside down, change this to 0 or Math.PI / 2
+const COLOUR = 0x3a3a3a;                  // model colour
+
+const box = document.getElementById("viewer");
+const msg = document.getElementById("viewer-msg");
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 5000);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+box.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.1));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 5, 4); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.6); fill.position.set(-4, 2, -3); scene.add(fill);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.5;
+controls.addEventListener("start", () => { controls.autoRotate = false; });
+
+function resize() {
+  const w = box.clientWidth, h = box.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(box);
+resize();
+
+new STLLoader().load(MODEL_URL, (geo) => {
+  geo.rotateX(ROTATE_X);
+  geo.center();
+  geo.computeBoundingSphere();
+  const r = geo.boundingSphere.radius;
+  scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: COLOUR, metalness: 0.25, roughness: 0.5 })));
+  camera.position.set(r * 1.2, r * 0.8, r * 2.4);
+  controls.minDistance = r * 1.2;
+  controls.maxDistance = r * 6;
+  controls.update();
+  msg.hidden = true;
+}, undefined, () => {
+  msg.textContent = "The 3D model could not be loaded.";
+});
+
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>
