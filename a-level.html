@@ -1,23 +1,397 @@
+
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A-level product design | Eesaa Tarajia</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
+<style>
+
+/* DARK WALNUT BACKGROUND */
+
+body.alevel-page {
+  margin: 0;
+  min-height: 100vh;
+  color: #ffffff !important;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      rgba(110, 68, 38, 0.35),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse at 85% 70%,
+      rgba(95, 55, 30, 0.3),
+      transparent 60%
+    ),
+    linear-gradient(
+      115deg,
+      #21140e,
+      #493022 45%,
+      #352116 70%,
+      #21140e
+    ) !important;
+
+  background-attachment: fixed !important;
+}
+
+/* WALNUT WOOD GRAIN TEXTURE */
+
+.alevel-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='1000'%3E%3Cfilter id='wood'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .12' numOctaves='4' seed='17' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23wood)'/%3E%3C/svg%3E");
+
+  background-size: cover;
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+}
+
+/* MAIN PAGE CONTENT */
+
+.alevel-page main {
+  position: relative;
+  z-index: 1;
+  width: 94%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 35px 0 45px;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+
+/* DARK WALNUT NAVIGATION BAR */
+
+.alevel-page .top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  background: linear-gradient(
+    90deg,
+    #21140e,
+    #493022,
+    #21140e
+  ) !important;
+
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* FORCE ALL TEXT TO PURE WHITE */
+
+body.alevel-page,
+.alevel-page h1,
+.alevel-page h2,
+.alevel-page h3,
+.alevel-page p,
+.alevel-page a,
+.alevel-page .logo,
+.alevel-page .outline,
+.alevel-page .body-text,
+.alevel-page footer {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+/* WHITE CONTENTS BUTTON */
+
+.alevel-page .top nav a,
+.alevel-page .top nav a:visited {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  background: transparent !important;
+}
+
+.alevel-page .top nav a:hover {
+  background: rgba(255,255,255,0.15) !important;
+}
+
+/* TITLE AND INTRODUCTION */
+
+.alevel-page .project-head {
+  background: transparent !important;
+  margin-bottom: 35px;
+  padding: 0;
+}
+
+.alevel-page .project-head h1 {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 500;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 25px;
+  line-height: 1.15;
+}
+
+.alevel-page .body-text {
+  font-family: "Space Mono", monospace;
+  font-size: clamp(13px, 1.2vw, 16px);
+  line-height: 1.85;
+  max-width: 1250px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* THREE PHOTOGRAPH LAYOUT */
+
+.alevel-page .photo-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1)
+                         minmax(0, 1.35)
+                         minmax(0, 1);
+  grid-template-columns: 1fr 1.35fr 1fr;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 35px);
+  padding: 20px 12px;
+  margin: 0;
+}
+
+/* WHITE PHOTOGRAPH BORDERS */
+
+.alevel-page .photo {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.alevel-page .photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+
+  border: 4px solid #ffffff !important;
+  border-radius: 2px;
+  box-sizing: border-box;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+}
+
+/* SLIGHTLY ANGLED SIDE PHOTOGRAPHS */
+
+.alevel-page .photo-left {
+  transform: rotate(-2deg);
+}
+
+.alevel-page .photo-right {
+  transform: rotate(2deg);
+}
+
+.alevel-page .photo-centre {
+  transform: none;
+  z-index: 2;
+}
+
+/* WHITE SECTION DIVIDER */
+
+.alevel-page .bar {
+  display: block;
+  width: 100%;
+  height: 5px;
+  background: #ffffff !important;
+  border: none !important;
+  margin: 35px 0;
+  opacity: 1;
+}
+
+/* FOOTER */
+
+.alevel-page footer {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  text-align: center;
+  padding: 20px;
+}
+
+.alevel-page footer p {
+  color: #ffffff !important;
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+}
+
+/* TABLET LAYOUT */
+
+@media (max-width: 900px) {
+
+  .alevel-page main {
+    width: 94%;
+    padding-top: 25px;
+  }
+
+  .alevel-page .photo-row {
+    gap: 15px;
+    padding: 15px 5px;
+  }
+
+  .alevel-page .photo img {
+    border-width: 3px !important;
+  }
+
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+
+  .alevel-page main {
+    width: 92%;
+  }
+
+  .alevel-page .photo-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 10px 0;
+  }
+
+  .alevel-page .photo-centre {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 90%;
+    justify-self: center;
+  }
+
+  .alevel-page .photo-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .alevel-page .photo-right {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .alevel-page .project-head h1 {
+    font-size: 38px;
+  }
+
+  .alevel-page .body-text {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .alevel-page .bar {
+    margin: 25px 0;
+  }
+
+}
+
+</style>
+
 </head>
-<body>
+
+<body class="retro wide alevel-page">
+
 <header class="top">
-  <a class="logo" href="index.html">Eesaa Tarajia</a>
-  <nav aria-label="Main"><a href="index.html">&larr; Contents</a></nav>
+
+  <a class="logo" href="index.html">
+    Eesaa Tarajia
+  </a>
+
+  <nav aria-label="Main">
+    <a href="index.html">&larr; Contents</a>
+  </nav>
+
 </header>
+
 <main>
-  <section class="hero project-head">
-    <h1>A-level product design</h1>
-    <p class="body-text">I wanted to create a multi-purpose coffee table that can be used normally but also as a chess table. I created a rotating mechanism to make the two uses work, added storage compartments, and used wood turning to make the legs.</p>
+
+  <!-- TITLE AND INTRODUCTION -->
+
+  <section class="project-head">
+
+    <h1>A-Level Project</h1>
+
+    <p class="body-text">I wanted to create a multi purpose coffee table that can be used normally but also as a chess table. I created a rotating mechanism to allow the multi purpose design to work. I also added storage compartments for added function and used wood turning to create the legs. To make the chess pieces I used resin moulding which allowed me to create traditional chess shapes whilst choosing more interesting colours than the traditional black and white.</p>
+
+  </section>
+
+  <!-- FIRST ROW OF PHOTOGRAPHS -->
+
+  <section class="photo-row" aria-label="Finished coffee and chess table">
+
+    <figure class="photo photo-left">
+
+      <img
+        src="images/a-level/coffee.jpg"
+        alt="Finished product in coffee table configuration">
+
+    </figure>
+
+    <figure class="photo photo-centre">
+
+      <img
+        src="images/a-level/big.jpg"
+        alt="Main photograph of the finished multipurpose table">
+
+    </figure>
+
+    <figure class="photo photo-right">
+
+      <img
+        src="images/a-level/chess1.jpg"
+        alt="Finished product in chess table configuration">
+
+    </figure>
+
+  </section>
+
+  <!-- WHITE DIVIDER -->
+
+  <hr class="bar">
+
+  <!-- SECOND ROW OF PHOTOGRAPHS -->
+
+  <section class="photo-row" aria-label="Tabletop design and product details">
+
+    <figure class="photo photo-left">
+
+      <img
+        src="images/a-level/top3.jpg"
+        alt="Detail photograph of the tabletop">
+
+    </figure>
+
+    <figure class="photo photo-centre">
+
+      <img
+        src="images/a-level/top1.jpg"
+        alt="Main photograph of the tabletop design">
+
+    </figure>
+
+    <figure class="photo photo-right">
+
+      <img
+        src="images/a-level/top2.jpg"
+        alt="Additional photograph of the tabletop">
+
+    </figure>
+
   </section>
 
 </main>
-<footer><p>&copy; 2026 Eesaa Tarajia</p></footer>
+
+<footer>
+
+  <p>&copy; 2026 Eesaa Tarajia</p>
+
+</footer>
+
 </body>
 </html>
