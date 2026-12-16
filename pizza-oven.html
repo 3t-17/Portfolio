@@ -189,6 +189,7 @@ body.pizza .outline {
   }
 }
 </script>
+<link rel="stylesheet" href="portfolio-viewer.css">
 </head>
 
 <body class="retro wide pizza">
@@ -223,21 +224,36 @@ body.pizza .outline {
   <section class="model-grid" aria-label="Interactive 3D models">
 
     <div class="viewer-wrap">
-      <div id="viewer-flat" class="viewer" role="img" aria-label="Interactive 3D model of the flat sheet metal">
-        <p id="msg-flat">Loading 3D model&hellip;</p>
-      </div>
+      <div id="viewer-flat" class="viewer cad-interactive" role="group" aria-label="Flat sheet metal interactive 3D viewer" data-model="models/pizza-oven/Pizza%20Oven%20flat%20final.stl" data-profile="pizza" data-rotation="0,0,0">
+  <button class="cad-start" type="button">Load 3D model</button>
+  <div class="cad-status" role="status" aria-live="polite"></div>
+  <div class="cad-toolbar" hidden>
+    <button type="button" data-zoom="1.25" aria-label="Zoom out">−</button>
+    <button type="button" data-zoom="0.8" aria-label="Zoom in">+</button>
+    <button class="cad-done" type="button">Done</button>
+  </div>
+  <noscript>Enable JavaScript to view the 3D model.</noscript>
+</div>
 
       <p class="model-label">Flat sheet metal</p>
-      <p class="hint">Drag to rotate. Scroll or pinch to zoom.</p>
+      <p class="hint">Tap to load. Drag to rotate. Pinch or use +/− to zoom. Done to exit.</p>
     </div>
 
     <div class="viewer-wrap">
-      <div id="viewer-assembly" class="viewer" role="img" aria-label="Interactive 3D model of the assembled pizza oven">
-        <p id="msg-assembly">Loading 3D model&hellip;</p>
-      </div>
+      <div id="viewer-assembly" class="viewer cad-interactive" role="group" aria-label="Pizza oven assembly interactive 3D viewer" data-model="models/pizza-oven/pizza%20oven%20assembly.stl" data-profile="pizza" data-rotation="-1.5707963267948966,0,0">
+  <img class="cad-preview" src="images/pizza-oven/cad-2.jpg" alt="Pizza oven assembly preview" loading="lazy" decoding="async">
+  <button class="cad-start" type="button">Load 3D model</button>
+  <div class="cad-status" role="status" aria-live="polite"></div>
+  <div class="cad-toolbar" hidden>
+    <button type="button" data-zoom="1.25" aria-label="Zoom out">−</button>
+    <button type="button" data-zoom="0.8" aria-label="Zoom in">+</button>
+    <button class="cad-done" type="button">Done</button>
+  </div>
+  <noscript>Enable JavaScript to view the 3D model.</noscript>
+</div>
 
       <p class="model-label">Pizza oven assembly</p>
-      <p class="hint">Drag to rotate. Scroll or pinch to zoom.</p>
+      <p class="hint">Tap to load. Drag to rotate. Pinch or use +/− to zoom. Done to exit.</p>
     </div>
 
   </section>
@@ -296,186 +312,7 @@ body.pizza .outline {
 
 <!-- 3D VIEWER SCRIPT -->
 
-<script type="module">
-
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { STLLoader } from "three/addons/loaders/STLLoader.js";
-
-function createViewer(
-  viewerId,
-  messageId,
-  modelUrl,
-  rotateX = 0,
-  rotateY = 0,
-  rotateZ = 0
-) {
-
-  const box = document.getElementById(viewerId);
-  const msg = document.getElementById(messageId);
-
-  const scene = new THREE.Scene();
-
-  const camera = new THREE.PerspectiveCamera(
-    40, 1, 0.1, 5000
-  );
-
-  let renderer;
-
-  try {
-    renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true
-    });
-  } catch (error) {
-    msg.textContent = "3D viewing is unavailable on this device.";
-    return;
-  }
-
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, 2)
-  );
-
-  box.appendChild(renderer.domElement);
-
-  scene.add(
-    new THREE.HemisphereLight(
-      0xffffff, 0x8899aa, 1.1
-    )
-  );
-
-  const key = new THREE.DirectionalLight(
-    0xffffff, 1.6
-  );
-
-  key.position.set(3, 5, 4);
-  scene.add(key);
-
-  const fill = new THREE.DirectionalLight(
-    0xffffff, 0.6
-  );
-
-  fill.position.set(-4, 2, -3);
-  scene.add(fill);
-
-  const controls = new OrbitControls(
-    camera, renderer.domElement
-  );
-
-  controls.enableDamping = true;
-
-  controls.autoRotate = !window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  controls.autoRotateSpeed = 1.5;
-
-  controls.addEventListener("start", () => {
-    controls.autoRotate = false;
-  });
-
-  function resize() {
-
-    const w = box.clientWidth;
-    const h = box.clientHeight;
-
-    if (!w || !h) return;
-
-    renderer.setSize(w, h, false);
-
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-
-  }
-
-  new ResizeObserver(resize).observe(box);
-  resize();
-
-  new STLLoader().load(
-
-    modelUrl,
-
-    (geo) => {
-
-      geo.rotateX(rotateX);
-      geo.rotateY(rotateY);
-      geo.rotateZ(rotateZ);
-
-      geo.center();
-      geo.computeBoundingSphere();
-
-      const r = geo.boundingSphere.radius;
-
-      if (!Number.isFinite(r) || r <= 0) {
-        msg.textContent = "The 3D model is invalid.";
-        return;
-      }
-
-      const material = new THREE.MeshStandardMaterial({
-        color: 0xb5b5b5,
-        metalness: 0.35,
-        roughness: 0.5
-      });
-
-      scene.add(new THREE.Mesh(geo, material));
-
-      camera.near = r / 100;
-      camera.far = r * 100;
-
-      camera.position.set(
-        r * 1.2,
-        r * 0.8,
-        r * 2.8
-      );
-
-      camera.updateProjectionMatrix();
-
-      controls.minDistance = r * 1.2;
-      controls.maxDistance = r * 6;
-
-      controls.update();
-
-      msg.hidden = true;
-
-    },
-
-    undefined,
-
-    () => {
-      msg.textContent = "The 3D model could not be loaded.";
-    }
-
-  );
-
-  renderer.setAnimationLoop(() => {
-
-    controls.update();
-    renderer.render(scene, camera);
-
-  });
-
-}
-
-// Flat sheet metal model
-
-createViewer(
-  "viewer-flat",
-  "msg-flat",
-  "models/pizza-oven/Pizza%20Oven%20flat%20final.stl"
-);
-
-// Assembled pizza oven model
-
-createViewer(
-  "viewer-assembly",
-  "msg-assembly",
-  "models/pizza-oven/pizza%20oven%20assembly.stl",
-  -Math.PI / 2,
-  0,
-  0
-);
-
-</script>
+<script type="module" src="portfolio-viewer.js"></script>
 
 </body>
 </html>
