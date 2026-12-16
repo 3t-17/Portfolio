@@ -18,7 +18,7 @@
 body.speaker-page {
   margin: 0;
   min-height: 100vh;
-  color: #f5f5f0;
+  color: #ffffff;
 
   background:
     radial-gradient(
@@ -78,42 +78,59 @@ body.speaker-page {
     #102b1c
   ) !important;
 
-  color: #ffffff;
+  color: #ffffff !important;
   border-bottom: 1px solid rgba(255,255,255,0.12);
 }
 
+/* WHITE NAME IN NAVIGATION BAR */
+
 .speaker-page .top .logo {
-  color: #ffffff;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-text-stroke: 0 !important;
 }
 
-.speaker-page .top nav a {
-  color: #ffffff;
-  border-color: #ffffff;
-  background: transparent;
+/* WHITE CONTENTS BUTTON */
+
+.speaker-page .top nav a,
+.speaker-page .top nav a:visited {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-text-stroke: 0 !important;
+  border: 2px solid #ffffff !important;
+  background: transparent !important;
 }
 
 .speaker-page .top nav a:hover {
-  background: rgba(255,255,255,0.12);
-  color: #ffffff;
+  background: rgba(255,255,255,0.15) !important;
+  color: #ffffff !important;
 }
 
-/* WHITE TEXT AND HEADINGS */
+/* FORCE ALL TEXT TO PURE WHITE */
 
-.speaker-page .project-head {
-  color: #ffffff;
+body.speaker-page,
+.speaker-page main,
+.speaker-page h1,
+.speaker-page h2,
+.speaker-page h3,
+.speaker-page p,
+.speaker-page a,
+.speaker-page .outline,
+.speaker-page .project-head,
+.speaker-page .body-text,
+.speaker-page .hint,
+.speaker-page footer {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-text-stroke: 0 !important;
 }
 
-.speaker-page .outline {
-  color: #ffffff;
-  -webkit-text-stroke: 1px #081b10;
-}
+/* KEEP MODEL LOADING MESSAGE READABLE */
 
-.speaker-page .body-text {
-  color: #f5f5f0;
-}
-
-.speaker-page .hint {
-  color: #e0e8dc;
+.speaker-page #viewer-msg {
+  background: rgba(8,27,16,0.85);
+  padding: 8px 12px;
+  border-radius: 5px;
 }
 
 /* WHITE SECTION DIVIDERS */
@@ -129,11 +146,11 @@ body.speaker-page {
 .speaker-page footer {
   position: relative;
   z-index: 1;
-  color: #e0e8dc;
+  color: #ffffff !important;
 }
 
 .speaker-page footer p {
-  color: #e0e8dc;
+  color: #ffffff !important;
 }
 
 </style>
