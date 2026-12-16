@@ -306,3 +306,41 @@ body.logbook .body-text { color: #fff; }
 /* ---------- Car video, framed like a taped print ---------- */
 .video-print { max-width: 30rem; margin: 1.5rem 0 2rem; transform: rotate(-0.8deg); }
 .video-print video { display: block; width: 100%; height: auto; background: #000; }
+
+/* Narrow-screen safeguards: preserve existing project themes and layouts. */
+main, section, .retro-wrap > *, .top-grid > *, .cv-grid > * {
+  min-width: 0;
+}
+.intro a, .cv-head a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 52rem) {
+  .skills-page .cad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 40rem) {
+  .skills-page .cad-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .top {
+    gap: .5rem 1rem;
+    padding-inline: 1rem;
+  }
+  .top nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .home .intro h1, .project-head h1, .cv-head h1 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 47.5rem) {
+  /* Keep the diagonal divider below the introduction on small screens. */
+  body.home .intro::after {
+    width: 85%;
+    bottom: -5px;
+    transform: rotate(-4deg);
+  }
+}

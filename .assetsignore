@@ -1,0 +1,3 @@
+# Git metadata is not a public website asset.
+.git/
+.git/**

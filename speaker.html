@@ -164,6 +164,7 @@ body.speaker-page,
 }
 </script>
 
+<link rel="stylesheet" href="portfolio-viewer.css">
 </head>
 
 <body class="retro wide speaker-page">
@@ -212,21 +213,19 @@ body.speaker-page,
 
     <div class="viewer-wrap">
 
-      <div
-        id="viewer"
-        class="viewer"
-        role="img"
-        aria-label="Interactive 3D model of the rugged speaker. Drag to rotate, scroll or pinch to zoom.">
+      <div id="viewer" class="viewer cad-interactive" role="group" aria-label="Speaker CAD interactive 3D viewer" data-model="models/speaker.stl" data-profile="speaker" data-rotation="0,0,0">
+  <img class="cad-preview" src="images/speaker/render1.jpg" alt="Speaker CAD preview" loading="lazy" decoding="async">
+  <button class="cad-start" type="button">Load 3D model</button>
+  <div class="cad-status" role="status" aria-live="polite"></div>
+  <div class="cad-toolbar" hidden>
+    <button type="button" data-zoom="1.25" aria-label="Zoom out">−</button>
+    <button type="button" data-zoom="0.8" aria-label="Zoom in">+</button>
+    <button class="cad-done" type="button">Done</button>
+  </div>
+  <noscript>Enable JavaScript to view the 3D model.</noscript>
+</div>
 
-        <p id="viewer-msg">
-          Loading 3D model&hellip;
-        </p>
-
-      </div>
-
-      <p class="hint">
-        Drag to rotate. Scroll or pinch to zoom.
-      </p>
+      <p class="hint">Tap to load. Drag to rotate. Pinch or use +/− to zoom. Done to exit.</p>
 
     </div>
 
@@ -283,163 +282,7 @@ body.speaker-page,
 
 <!-- INTERACTIVE STL VIEWER -->
 
-<script type="module">
-
-import * as THREE from "three";
-
-import { OrbitControls } from
-  "three/addons/controls/OrbitControls.js";
-
-import { STLLoader } from
-  "three/addons/loaders/STLLoader.js";
-
-const MODEL_URL = "models/speaker.stl";
-const ROTATE_X = 0;
-const COLOUR = 0x3a3a3a;
-
-const box = document.getElementById("viewer");
-const msg = document.getElementById("viewer-msg");
-
-const scene = new THREE.Scene();
-
-const camera = new THREE.PerspectiveCamera(
-  40,
-  1,
-  0.1,
-  5000
-);
-
-const renderer = new THREE.WebGLRenderer({
-  antialias: true,
-  alpha: true
-});
-
-renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio, 2)
-);
-
-box.appendChild(renderer.domElement);
-
-/* LIGHTING */
-
-scene.add(
-  new THREE.HemisphereLight(
-    0xffffff,
-    0x8899aa,
-    1.1
-  )
-);
-
-const key = new THREE.DirectionalLight(
-  0xffffff,
-  1.6
-);
-
-key.position.set(3, 5, 4);
-scene.add(key);
-
-const fill = new THREE.DirectionalLight(
-  0xffffff,
-  0.6
-);
-
-fill.position.set(-4, 2, -3);
-scene.add(fill);
-
-/* MODEL CONTROLS */
-
-const controls = new OrbitControls(
-  camera,
-  renderer.domElement
-);
-
-controls.enableDamping = true;
-controls.autoRotate = true;
-controls.autoRotateSpeed = 1.5;
-
-controls.addEventListener("start", () => {
-  controls.autoRotate = false;
-});
-
-/* RESPONSIVE VIEWER */
-
-function resize() {
-
-  const w = box.clientWidth;
-  const h = box.clientHeight;
-
-  if (!w || !h) return;
-
-  renderer.setSize(w, h, false);
-
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-
-}
-
-new ResizeObserver(resize).observe(box);
-
-resize();
-
-/* LOAD STL MODEL */
-
-new STLLoader().load(
-
-  MODEL_URL,
-
-  (geo) => {
-
-    geo.rotateX(ROTATE_X);
-    geo.center();
-    geo.computeBoundingSphere();
-
-    const r = geo.boundingSphere.radius;
-
-    scene.add(
-      new THREE.Mesh(
-        geo,
-        new THREE.MeshStandardMaterial({
-          color: COLOUR,
-          metalness: 0.25,
-          roughness: 0.5
-        })
-      )
-    );
-
-    camera.position.set(
-      r * 1.2,
-      r * 0.8,
-      r * 2.4
-    );
-
-    controls.minDistance = r * 1.2;
-    controls.maxDistance = r * 6;
-
-    controls.update();
-
-    msg.hidden = true;
-
-  },
-
-  undefined,
-
-  () => {
-
-    msg.textContent =
-      "The 3D model could not be loaded.";
-
-  }
-
-);
-
-renderer.setAnimationLoop(() => {
-
-  controls.update();
-  renderer.render(scene, camera);
-
-});
-
-</script>
+<script type="module" src="portfolio-viewer.js"></script>
 
 </body>
 </html>
