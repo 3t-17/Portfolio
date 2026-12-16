@@ -1,45 +1,615 @@
+
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eesaa Tarajia | Design Portfolio</title>
+
 <meta name="description" content="Design portfolio of Eesaa Tarajia, Product Design and Innovation student at Aston University, seeking a placement.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
+<style>
+
+/* DARK BLUE BACKGROUND */
+
+body.home {
+  margin: 0;
+  min-height: 100vh;
+  color: #ffffff;
+  font-family: 'Space Mono', monospace;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 15%,
+      rgba(18, 104, 145, 0.45),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 85% 80%,
+      rgba(12, 89, 128, 0.45),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 65% 20%,
+      rgba(15, 74, 106, 0.35),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #073d58,
+      #062c43 45%,
+      #041e30 75%,
+      #07394f
+    );
+
+  background-attachment: fixed;
+}
+
+/* SUBTLE CLOUD TEXTURE */
+
+.home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='800'%3E%3Cfilter id='cloud'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .009' numOctaves='4' seed='12' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cloud)' opacity='.65'/%3E%3C/svg%3E");
+
+  background-size: cover;
+  mix-blend-mode: soft-light;
+  opacity: 0.28;
+}
+
+/* PAGE SIZE */
+
+.home main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100svh - 32px);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* MAIN CONTENTS LAYOUT */
+
+.home .retro-wrap {
+  position: relative;
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    auto
+    auto;
+
+  grid-template-areas:
+    "intro drone"
+    "speaker contents";
+
+  column-gap: clamp(35px, 5vw, 85px);
+  row-gap: clamp(15px, 3vh, 30px);
+
+  width: min(90%, 1000px);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 0;
+  box-sizing: border-box;
+}
+
+.home .retro-wrap::before,
+.home .retro-wrap::after {
+  content: none;
+}
+
+/* INTRODUCTION */
+
+.home .intro {
+  grid-area: intro;
+  position: relative;
+  align-self: start;
+  margin: 0;
+  padding: 0 0 30px;
+  color: white;
+}
+
+.home .intro h1 {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(36px, 6.8vh, 64px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 1px;
+  max-width: 440px;
+  margin: 0 0 16px;
+  color: #ffffff;
+  -webkit-text-stroke: 1px #041b2b;
+}
+
+.home .intro .name {
+  font-size: clamp(20px, 3.5vh, 30px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+.home .intro p {
+  color: #ffffff;
+}
+
+.home .intro a {
+  color: #ffffff;
+  font-size: clamp(12px, 1.9vh, 16px);
+}
+
+.home .intro .org {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(22px, 3.6vh, 32px);
+  font-weight: 500;
+  line-height: 1.12;
+  text-transform: uppercase;
+  margin: 20px 0 0;
+  color: #ffffff;
+  -webkit-text-stroke: 0.5px #041b2b;
+}
+
+/* DIAGONAL WHITE LINE */
+
+.home .intro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -15px;
+  width: 112%;
+  height: 4px;
+  border-radius: 4px;
+  background: #ffffff;
+  transform: rotate(-17deg);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* DRONE IMAGE */
+
+.home .circle {
+  grid-area: drone;
+  position: static;
+  display: block;
+
+  width: min(100%, 35vh, 330px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+
+  justify-self: end;
+  align-self: start;
+
+  margin: 0;
+  transform: none;
+  box-sizing: border-box;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* SPEAKER IMAGE */
+
+.home .tile {
+  grid-area: speaker;
+  position: static;
+  display: block;
+
+  width: min(100%, 29vh, 270px);
+  height: auto;
+  max-height: 36vh;
+
+  object-fit: contain;
+  border-radius: 10px;
+  border: 3px solid #ffffff;
+
+  justify-self: start;
+  align-self: end;
+
+  margin: 0;
+  transform: none;
+  box-sizing: border-box;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* CONTENTS SECTION */
+
+.home .toc {
+  grid-area: contents;
+  position: static;
+  align-self: end;
+
+  width: 100%;
+  margin: 0;
+  padding: 0 0 0 24px;
+
+  border-left: 4px solid #ffffff;
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+.home .toc h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(24px, 3.8vh, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #ffffff;
+  -webkit-text-stroke: 0.5px #041b2b;
+  margin: 0 0 15px;
+}
+
+.home .toc ol {
+  list-style: none;
+  counter-reset: contents;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(9px, 1.7vh, 16px);
+  margin: 0;
+  padding: 0;
+}
+
+.home .toc li {
+  counter-increment: contents;
+  display: block;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.home .toc li::before {
+  content: none;
+}
+
+.home .toc li a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  padding: 0;
+  margin: 0;
+
+  font-size: clamp(12px, 1.75vh, 15px);
+  line-height: 1.55;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.home .toc li a::before {
+  content: counter(contents, decimal-leading-zero);
+
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(22px, 3.5vh, 30px);
+  font-weight: 700;
+
+  color: #ffffff;
+  -webkit-text-stroke: 0.5px #041b2b;
+}
+
+.home .toc .txt {
+  color: inherit;
+}
+
+.home .toc .t {
+  font-weight: 700;
+  color: inherit;
+}
+
+.home .toc .d {
+  font-weight: 400;
+  color: inherit;
+}
+
+.home .toc li a:hover {
+  color: #8edaff;
+  transform: translateX(5px);
+}
+
+/* FOOTER */
+
+.home footer {
+  position: relative;
+  z-index: 1;
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  font-size: 10px;
+  margin: 0;
+  padding: 5px 0;
+}
+
+.home footer p {
+  margin: 0;
+}
+
+/* COMPACT DESKTOP SCREENS */
+
+@media (min-width: 761px) and (max-height: 800px) {
+
+  .home .retro-wrap {
+    max-width: 880px;
+    row-gap: 15px;
+    padding: 15px 0;
+  }
+
+  .home .intro {
+    padding-bottom: 22px;
+  }
+
+  .home .intro h1 {
+    font-size: clamp(36px, 6.5vh, 52px);
+    margin-bottom: 12px;
+  }
+
+  .home .intro .name {
+    margin-bottom: 12px;
+  }
+
+  .home .intro .org {
+    margin-top: 14px;
+  }
+
+  .home .toc ol {
+    gap: 9px;
+  }
+
+  .home .toc h2 {
+    margin-bottom: 10px;
+  }
+
+  .home .circle {
+    width: min(100%, 34vh, 280px);
+  }
+
+  .home .tile {
+    width: min(100%, 28vh, 230px);
+    max-height: 34vh;
+  }
+
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 760px) {
+
+  .home main {
+    min-height: auto;
+    display: block;
+  }
+
+  .home .retro-wrap {
+    display: grid;
+
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+
+    grid-template-areas:
+      "intro"
+      "drone"
+      "contents"
+      "speaker";
+
+    width: 88%;
+    padding: 30px 0;
+    gap: 35px;
+  }
+
+  .home .intro {
+    padding-bottom: 25px;
+  }
+
+  .home .intro h1 {
+    font-size: clamp(36px, 10vw, 58px);
+  }
+
+  .home .intro .name {
+    font-size: 24px;
+  }
+
+  .home .intro .org {
+    font-size: 26px;
+  }
+
+  .home .intro::after {
+    width: 90%;
+    bottom: 0;
+    transform: rotate(-8deg);
+  }
+
+  .home .circle {
+    width: 75%;
+    max-width: 300px;
+    justify-self: center;
+  }
+
+  .home .toc {
+    padding-left: 16px;
+    align-self: start;
+  }
+
+  .home .toc h2 {
+    font-size: 30px;
+  }
+
+  .home .toc ol {
+    gap: 18px;
+  }
+
+  .home .toc li a {
+    font-size: 14px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .home .toc li a::before {
+    font-size: 24px;
+  }
+
+  .home .tile {
+    width: 65%;
+    max-width: 250px;
+    max-height: none;
+    justify-self: center;
+  }
+
+  .home footer {
+    padding: 15px 0;
+  }
+
+}
+
+</style>
+
 </head>
+
 <body class="home">
+
 <main>
+
   <div class="retro-wrap">
 
+    <!-- INTRODUCTION -->
+
     <header class="intro">
+
       <h1 class="outline">Design Portfolio</h1>
+
       <p class="name">Eesaa Tarajia</p>
-      <p><a href="mailto:e.tarajia7@gmail.com">e.tarajia7@gmail.com</a></p>
-      <p class="org outline">Aston University<br>Product Design<br>and Innovation</p>
+
+      <p>
+        <a href="mailto:e.tarajia7@gmail.com">
+          e.tarajia7@gmail.com
+        </a>
+      </p>
+
+      <p class="org outline">
+        Aston University<br>
+        Product Design<br>
+        and Innovation
+      </p>
+
     </header>
 
+    <!-- DRONE IMAGE -->
 
-    <img class="circle" src="images/drone.jpg" alt="Drone designed to monitor wildlife in the savannah">
-    <img class="tile" src="images/speaker.jpg" alt="Rugged grenade-inspired speaker">
+    <img
+      class="circle"
+      src="images/drone.jpg"
+      alt="Drone designed to monitor wildlife in the savannah">
+
+    <!-- SPEAKER IMAGE -->
+
+    <img
+      class="tile"
+      src="images/speaker.jpg"
+      alt="Rugged grenade-inspired speaker">
+
+    <!-- CONTENTS -->
 
     <nav class="toc" aria-label="Contents">
+
       <h2 class="outline">Content</h2>
+
       <ol>
-        <li><a href="cv.html"><span class="txt"><span class="t">CV</span></span></a></li>
-        <li><a href="speaker.html"><span class="txt"><span class="t">Rugged speaker:</span> <span class="d">A grenade-inspired speaker, from sketch to working build</span></span></a></li>
-        <li><a href="car.html"><span class="txt"><span class="t">Design Build Test:</span> <span class="d">A team-built car that finished first</span></span></a></li>
-        <li><a href="pizza-oven.html"><span class="txt"><span class="t">Pizza oven:</span> <span class="d">A celebrity branded oven, water jet cut</span></span></a></li>
-        <li><a href="drone.html"><span class="txt"><span class="t">Drone:</span> <span class="d">A drone that monitors wildlife and tracks poachers</span></span></a></li>
-        <li><a href="skills.html"><span class="txt"><span class="t">Skills:</span> <span class="d">CAD, workshop skills and sketching</span></span></a></li>
-        <li><a href="a-level.html"><span class="txt"><span class="t">A level:</span> <span class="d">A coffee table that turns into a chess table</span></span></a></li>
+
+        <li>
+          <a href="cv.html">
+            <span class="txt">
+              <span class="t">CV and About Me</span>
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a href="speaker.html">
+            <span class="txt">
+              <span class="t">Rugged speaker:</span>
+              <span class="d">A grenade-inspired speaker, from sketch to working build</span>
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a href="car.html">
+            <span class="txt">
+              <span class="t">Design Build Test:</span>
+              <span class="d">A team-built car that finished first</span>
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a href="pizza-oven.html">
+            <span class="txt">
+              <span class="t">Pizza oven:</span>
+              <span class="d">A celebrity branded oven, water jet cut</span>
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a href="drone.html">
+            <span class="txt">
+              <span class="t">Drone:</span>
+              <span class="d">A drone that monitors wildlife and tracks poachers</span>
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a href="skills.html">
+            <span class="txt">
+              <span class="t">Skills:</span>
+              <span class="d">CAD, workshop skills and sketching</span>
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a href="a-level.html">
+            <span class="txt">
+              <span class="t">A level:</span>
+              <span class="d">A coffee table that turns into a chess table</span>
+            </span>
+          </a>
+        </li>
+
       </ol>
+
     </nav>
 
   </div>
+
 </main>
-<footer><p>&copy; 2026 Eesaa Tarajia</p></footer>
+
+<footer>
+  <p>&copy; 2026 Eesaa Tarajia</p>
+</footer>
+
 </body>
 </html>
